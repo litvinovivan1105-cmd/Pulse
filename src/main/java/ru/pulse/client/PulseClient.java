@@ -13,6 +13,7 @@ import ru.pulse.client.module.impl.AutoJumpModule;
 import ru.pulse.client.module.impl.AutoSprintModule;
 import ru.pulse.client.module.impl.AutoWalkModule;
 import ru.pulse.client.module.impl.AutoSwimModule;
+import ru.pulse.client.module.impl.AutoToolModule;
 import ru.pulse.client.module.impl.AutoRespawnModule;
 import ru.pulse.client.module.impl.CoordinatesHudModule;
 import ru.pulse.client.module.impl.FpsHudModule;
@@ -46,6 +47,7 @@ public final class PulseClient implements ClientModInitializer {
         moduleManager.register(new ToggleSneakModule());
         moduleManager.register(new AutoWalkModule());
         moduleManager.register(new AutoSwimModule());
+        moduleManager.register(new AutoToolModule());
         moduleManager.register(new AutoRespawnModule());
         moduleManager.register(new CoordinatesHudModule());
         moduleManager.register(new FpsHudModule());
