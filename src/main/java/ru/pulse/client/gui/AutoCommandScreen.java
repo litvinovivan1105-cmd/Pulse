@@ -32,6 +32,7 @@ public final class AutoCommandScreen extends Screen {
         addDrawableChild(ButtonWidget.builder(Text.literal("Back"),
                 button -> close()).dimensions(left + 8, top + 8, 70, 20).build());
 
+        if (commandFields.size() != 10) return;
         List<AutoCommand.Slot> slots = autoCommand.getSlots();
         for (int i = 0; i < 10; i++) {
             final int index = i;
@@ -49,16 +50,18 @@ public final class AutoCommandScreen extends Screen {
                     Text.literal(waitingForKey && waitingSlot == i
                             ? "Press key..." : keyLabel(slot.keyCode)),
                     button -> {
+                        saveFields();
                         waitingForKey = true;
                         waitingSlot = index;
+                        init();
                     }).dimensions(left + 290, y, 115, 20).build());
 
             addDrawableChild(ButtonWidget.builder(
                     Text.literal(slot.enabled ? "ON" : "OFF"),
                     button -> {
+                        saveFields();
                         AutoCommand.Slot current = autoCommand.getSlots().get(index);
-                        autoCommand.setSlot(index, commandFields.get(index).getText(),
-                                current.keyCode, !current.enabled);
+                        autoCommand.setSlot(index, current.command, current.keyCode, !current.enabled);
                         init();
                     }).dimensions(left + 410, y, 55, 20).build());
         }
@@ -86,14 +89,15 @@ public final class AutoCommandScreen extends Screen {
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
         if (waitingForKey && waitingSlot >= 0) {
             if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+                saveFields();
                 waitingForKey = false;
                 waitingSlot = -1;
                 init();
                 return true;
             }
+            saveFields();
             AutoCommand.Slot slot = autoCommand.getSlots().get(waitingSlot);
-            autoCommand.setSlot(waitingSlot, commandFields.get(waitingSlot).getText(),
-                    keyCode, slot.enabled);
+            autoCommand.setSlot(waitingSlot, slot.command, keyCode, slot.enabled);
             waitingForKey = false;
             waitingSlot = -1;
             init();
