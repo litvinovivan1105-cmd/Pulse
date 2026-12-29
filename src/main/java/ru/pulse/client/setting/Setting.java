@@ -8,7 +8,7 @@ public abstract class Setting<T> {
     protected Setting(String name, String description, T defaultValue) {
         this.name = name;
         this.description = description;
-        this.value = validate(defaultValue);
+        this.value = defaultValue;
     }
 
     public final String getName() { return name; }
