@@ -19,7 +19,7 @@ import ru.pulse.client.module.impl.FpsHudModule;
 import ru.pulse.client.module.impl.DirectionHudModule;
 import ru.pulse.client.module.impl.KillEffectModule;
 import ru.pulse.client.module.impl.FullbrightModule;
-import ru.pulse.client.module.impl.ExampleToggleModule;
+import ru.pulse.client.module.impl.NoViewBobModule;
 import ru.pulse.client.module.impl.ToggleSneakModule;
 
 public final class PulseClient implements ClientModInitializer {
@@ -49,8 +49,7 @@ public final class PulseClient implements ClientModInitializer {
         moduleManager.register(new DirectionHudModule());
         moduleManager.register(new KillEffectModule());
         moduleManager.register(new FullbrightModule());
-        moduleManager.register(new ExampleToggleModule(
-                "Module API example", "Demonstrates the module toggle lifecycle.", Category.MISC));
+        moduleManager.register(new NoViewBobModule());
     }
 
     private void onTick(MinecraftClient client) {
