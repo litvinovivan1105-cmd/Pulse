@@ -4,6 +4,7 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.text.Text;
+import ru.pulse.client.command.AutoCommand;
 import ru.pulse.client.module.Category;
 import ru.pulse.client.module.Module;
 import ru.pulse.client.module.ModuleManager;
@@ -14,6 +15,7 @@ import ru.pulse.client.setting.Setting;
 
 public final class PulseClickGui extends Screen {
     private final ModuleManager modules;
+    private final AutoCommand autoCommand;
     private Category selected = Category.VISUALS;
     private Module selectedModule;
 
@@ -55,7 +57,7 @@ public final class PulseClickGui extends Screen {
             moduleY += 27;
         }
 
-        if (selectedModule != null && selectedModule.getCategory() == selected) {
+        addDrawableChild(ButtonWidget.builder(Text.literal("AutoCommand  /  10 slots"),\n                button -> client.setScreen(new AutoCommandScreen(this, autoCommand)))\n                .dimensions(left + 145, top + 296, 350, 22).build());\n\n        if (selectedModule != null && selectedModule.getCategory() == selected) {
             int settingY = top + 72;
             for (Setting<?> setting : selectedModule.getSettings()) {
                 if (setting instanceof BooleanSetting bool) {
