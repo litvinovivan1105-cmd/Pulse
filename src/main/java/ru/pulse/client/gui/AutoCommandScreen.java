@@ -71,7 +71,7 @@ public final class AutoCommandScreen extends Screen {
     }
 
     private void saveFields() {
-        if (commandFields.size() != 10) return;
+
         List<AutoCommand.Slot> slots = autoCommand.getSlots();
         for (int i = 0; i < 10; i++) {
             AutoCommand.Slot slot = slots.get(i);
