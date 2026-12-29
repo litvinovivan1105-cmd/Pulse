@@ -10,6 +10,9 @@ import ru.pulse.client.module.Category;
 import ru.pulse.client.module.ModuleManager;
 import ru.pulse.client.module.impl.AutoJumpModule;
 import ru.pulse.client.module.impl.AutoSprintModule;
+import ru.pulse.client.module.impl.AutoWalkModule;
+import ru.pulse.client.module.impl.AutoSwimModule;
+import ru.pulse.client.module.impl.AutoRespawnModule;
 import ru.pulse.client.module.impl.ExampleToggleModule;
 import ru.pulse.client.module.impl.ToggleSneakModule;
 
@@ -31,6 +34,9 @@ public final class PulseClient implements ClientModInitializer {
         moduleManager.register(new AutoSprintModule());
         moduleManager.register(new AutoJumpModule());
         moduleManager.register(new ToggleSneakModule());
+        moduleManager.register(new AutoWalkModule());
+        moduleManager.register(new AutoSwimModule());
+        moduleManager.register(new AutoRespawnModule());
         moduleManager.register(new ExampleToggleModule(
                 "Module API example", "Demonstrates the module toggle lifecycle.", Category.MISC));
     }
