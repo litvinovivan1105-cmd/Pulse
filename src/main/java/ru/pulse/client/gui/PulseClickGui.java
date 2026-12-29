@@ -63,7 +63,7 @@ public final class PulseClickGui extends Screen {
                 .dimensions(left + 145, top + 296, 350, 22).build());
 
         if (selectedModule != null && selectedModule.getCategory() == selected) {
-            int settingY = top + 72;
+            int settingY = top + 94;
             for (Setting<?> setting : selectedModule.getSettings()) {
                 if (setting instanceof BooleanSetting bool) {
                     addDrawableChild(ButtonWidget.builder(
@@ -101,6 +101,8 @@ public final class PulseClickGui extends Screen {
         if (selectedModule != null) {
             context.drawText(textRenderer, selectedModule.getDisplayName() + " — настройки",
                     left + 325, top + 55, 0xFF65D6FF, false);
+            String description = textRenderer.trimToWidth(selectedModule.getDisplayDescription(), 185);
+            context.drawText(textRenderer, description, left + 325, top + 73, 0xFFB8C4D8, false);
         }
         super.render(context, mouseX, mouseY, delta);
     }
