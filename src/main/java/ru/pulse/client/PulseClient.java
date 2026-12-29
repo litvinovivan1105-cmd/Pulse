@@ -16,11 +16,14 @@ import ru.pulse.client.module.impl.AutoSwimModule;
 import ru.pulse.client.module.impl.AutoRespawnModule;
 import ru.pulse.client.module.impl.CoordinatesHudModule;
 import ru.pulse.client.module.impl.FpsHudModule;
+import ru.pulse.client.module.impl.FoodHudModule;
 import ru.pulse.client.module.impl.DirectionHudModule;
+import ru.pulse.client.module.impl.HealthHudModule;
 import ru.pulse.client.module.impl.KillEffectModule;
 import ru.pulse.client.module.impl.FullbrightModule;
 import ru.pulse.client.module.impl.NoViewBobModule;
 import ru.pulse.client.module.impl.ToggleSneakModule;
+import ru.pulse.client.module.impl.WatermarkHudModule;
 
 public final class PulseClient implements ClientModInitializer {
     public static final String NAME = "Pulse";
@@ -47,6 +50,9 @@ public final class PulseClient implements ClientModInitializer {
         moduleManager.register(new CoordinatesHudModule());
         moduleManager.register(new FpsHudModule());
         moduleManager.register(new DirectionHudModule());
+        moduleManager.register(new HealthHudModule());
+        moduleManager.register(new FoodHudModule());
+        moduleManager.register(new WatermarkHudModule());
         moduleManager.register(new KillEffectModule());
         moduleManager.register(new FullbrightModule());
         moduleManager.register(new NoViewBobModule());
