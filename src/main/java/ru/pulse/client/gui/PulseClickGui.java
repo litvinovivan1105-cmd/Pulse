@@ -48,17 +48,17 @@ public final class PulseClickGui extends Screen {
         for (Module module : modules.getModules(selected)) {
             final Module target = module;
             addDrawableChild(ButtonWidget.builder(
-                    Text.literal(module.getName() + (module.isEnabled() ? " [ON]" : " [OFF]")),
+                    Text.literal(module.getDisplayName() + (module.isEnabled() ? " [ВКЛ]" : " [ВЫКЛ]")),
                     button -> { target.toggle(); init(); })
                     .dimensions(left + 145, moduleY, 170, 22).build());
             addDrawableChild(ButtonWidget.builder(
-                    Text.literal(selectedModule == module ? "Selected" : "Settings"),
+                    Text.literal(selectedModule == module ? "Выбрано" : "Настройки"),
                     button -> { selectedModule = target; init(); })
                     .dimensions(left + 320, moduleY, 175, 22).build());
             moduleY += 27;
         }
 
-        addDrawableChild(ButtonWidget.builder(Text.literal("AutoCommand / 10 slots"),
+        addDrawableChild(ButtonWidget.builder(Text.literal("Авто-команды / 10 слотов"),
                 button -> client.setScreen(new AutoCommandScreen(autoCommand)))
                 .dimensions(left + 145, top + 296, 350, 22).build());
 
@@ -67,7 +67,7 @@ public final class PulseClickGui extends Screen {
             for (Setting<?> setting : selectedModule.getSettings()) {
                 if (setting instanceof BooleanSetting bool) {
                     addDrawableChild(ButtonWidget.builder(
-                            Text.literal(setting.getName() + ": " + (bool.getValue() ? "ON" : "OFF")),
+                            Text.literal(setting.getName() + ": " + (bool.getValue() ? "ВКЛ" : "ВЫКЛ")),
                             button -> { bool.toggle(); init(); })
                             .dimensions(left + 325, settingY, 165, 20).build());
                 } else if (setting instanceof ModeSetting mode) {
@@ -99,7 +99,7 @@ public final class PulseClickGui extends Screen {
         context.drawText(textRenderer, "PULSE", left + 14, top + 12, 0xFF65D6FF, false);
         context.drawText(textRenderer, selected.getTitle(), left + 145, top + 22, 0xFFFFFFFF, false);
         if (selectedModule != null) {
-            context.drawText(textRenderer, selectedModule.getName() + " settings",
+            context.drawText(textRenderer, selectedModule.getDisplayName() + " — настройки",
                     left + 325, top + 55, 0xFF65D6FF, false);
         }
         super.render(context, mouseX, mouseY, delta);
