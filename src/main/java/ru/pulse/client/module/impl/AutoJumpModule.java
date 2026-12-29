@@ -16,7 +16,10 @@ public final class AutoJumpModule extends Module {
     @Override
     protected void onTick(MinecraftClient client) {
         if (client.player == null || !client.player.isOnGround()) return;
-        if (!forwardOnly.getValue() || client.options.forwardKey.isPressed()) {
+        boolean movingForward = client.options.forwardKey.isPressed();
+        if ((!forwardOnly.getValue() || movingForward)
+                && !client.player.isSneaking()
+                && !client.player.isTouchingWater()) {
             client.player.jump();
         }
     }
