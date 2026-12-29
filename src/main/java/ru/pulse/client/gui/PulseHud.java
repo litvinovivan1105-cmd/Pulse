@@ -28,6 +28,20 @@ public final class PulseHud {
             if (enabled(modules, "Direction")) {
                 String direction = client.player.getHorizontalFacing().asString().toUpperCase(java.util.Locale.ROOT);
                 context.drawTextWithShadow(client.textRenderer, "Facing: " + direction, 8, y, 0xFFB8F28B);
+                y += 12;
+            }
+            if (enabled(modules, "Health")) {
+                String health = String.format(java.util.Locale.ROOT, "Health: %.1f", client.player.getHealth());
+                context.drawTextWithShadow(client.textRenderer, health, 8, y, 0xFFFF7777);
+                y += 12;
+            }
+            if (enabled(modules, "Food")) {
+                context.drawTextWithShadow(client.textRenderer,
+                        "Food: " + client.player.getHungerManager().getFoodLevel(), 8, y, 0xFFFFC96B);
+                y += 12;
+            }
+            if (enabled(modules, "Watermark")) {
+                context.drawTextWithShadow(client.textRenderer, "Pulse", 8, y, 0xFF65D6FF);
             }
         });
     }
