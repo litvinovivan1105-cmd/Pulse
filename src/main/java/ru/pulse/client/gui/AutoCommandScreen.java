@@ -32,7 +32,6 @@ public final class AutoCommandScreen extends Screen {
         addDrawableChild(ButtonWidget.builder(Text.literal("Back"),
                 button -> close()).dimensions(left + 8, top + 8, 70, 20).build());
 
-        if (commandFields.size() != 10) return;
         List<AutoCommand.Slot> slots = autoCommand.getSlots();
         for (int i = 0; i < 10; i++) {
             final int index = i;
