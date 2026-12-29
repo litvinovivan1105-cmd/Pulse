@@ -2,6 +2,7 @@ package ru.pulse.client.gui;
 
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.input.KeyInput;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.client.gui.widget.TextFieldWidget;
 import net.minecraft.text.Text;
@@ -86,7 +87,8 @@ public final class AutoCommandScreen extends Screen {
     }
 
     @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+    public boolean keyPressed(KeyInput input) {
+        int keyCode = input.key();
         if (waitingForKey && waitingSlot >= 0) {
             if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
                 saveFields();
@@ -103,7 +105,7 @@ public final class AutoCommandScreen extends Screen {
             init();
             return true;
         }
-        return super.keyPressed(keyCode, scanCode, modifiers);
+        return super.keyPressed(input);
     }
 
     @Override
