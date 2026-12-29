@@ -7,10 +7,15 @@ import net.minecraft.text.Text;
 import ru.pulse.client.module.Category;
 import ru.pulse.client.module.Module;
 import ru.pulse.client.module.ModuleManager;
+import ru.pulse.client.setting.BooleanSetting;
+import ru.pulse.client.setting.ModeSetting;
+import ru.pulse.client.setting.NumberSetting;
+import ru.pulse.client.setting.Setting;
 
 public final class PulseClickGui extends Screen {
     private final ModuleManager modules;
     private Category selected = Category.VISUALS;
+    private Module selectedModule;
 
     public PulseClickGui(ModuleManager modules) {
         super(Text.literal("Pulse"));
@@ -28,18 +33,53 @@ public final class PulseClickGui extends Screen {
             final Category target = category;
             addDrawableChild(ButtonWidget.builder(
                     Text.literal((selected == category ? "> " : "") + category.getTitle()),
-                    button -> { selected = target; init(); })
-                    .dimensions(left + 12, y, 112, 20).build());
+                    button -> {
+                        selected = target;
+                        selectedModule = null;
+                        init();
+                    }).dimensions(left + 12, y, 112, 20).build());
             y += 24;
         }
 
         int moduleY = top + 42;
         for (Module module : modules.getModules(selected)) {
+            final Module target = module;
             addDrawableChild(ButtonWidget.builder(
-                    Text.literal(module.getName() + (module.isEnabled() ? "  [ON]" : "  [OFF]")),
+                    Text.literal(module.getName() + (module.isEnabled() ? " [ON]" : " [OFF]")),
                     button -> { module.toggle(); init(); })
-                    .dimensions(left + 145, moduleY, 350, 22).build());
+                    .dimensions(left + 145, moduleY, 170, 22).build());
+            addDrawableChild(ButtonWidget.builder(
+                    Text.literal(selectedModule == module ? "Selected" : "Settings"),
+                    button -> { selectedModule = target; init(); })
+                    .dimensions(left + 320, moduleY, 175, 22).build());
             moduleY += 27;
+        }
+
+        if (selectedModule != null && selectedModule.getCategory() == selected) {
+            int settingY = top + 72;
+            for (Setting<?> setting : selectedModule.getSettings()) {
+                if (setting instanceof BooleanSetting bool) {
+                    addDrawableChild(ButtonWidget.builder(
+                            Text.literal(setting.getName() + ": " + (bool.getValue() ? "ON" : "OFF")),
+                            button -> { bool.toggle(); init(); })
+                            .dimensions(left + 325, settingY, 165, 20).build());
+                } else if (setting instanceof ModeSetting mode) {
+                    addDrawableChild(ButtonWidget.builder(
+                            Text.literal(setting.getName() + ": " + mode.getValue()),
+                            button -> { mode.cycle(); init(); })
+                            .dimensions(left + 325, settingY, 165, 20).build());
+                } else if (setting instanceof NumberSetting number) {
+                    addDrawableChild(ButtonWidget.builder(
+                            Text.literal(setting.getName() + ": " + String.format(java.util.Locale.ROOT, "%.2f", number.getValue()) + "  -"),
+                            button -> { number.decrease(); init(); })
+                            .dimensions(left + 325, settingY, 80, 20).build());
+                    addDrawableChild(ButtonWidget.builder(
+                            Text.literal("+"),
+                            button -> { number.increase(); init(); })
+                            .dimensions(left + 410, settingY, 80, 20).build());
+                }
+                settingY += 25;
+            }
         }
     }
 
@@ -52,6 +92,10 @@ public final class PulseClickGui extends Screen {
         context.fill(left, top, left + 520, top + 34, 0xFF202A40);
         context.drawText(textRenderer, "PULSE", left + 14, top + 12, 0xFF65D6FF, false);
         context.drawText(textRenderer, selected.getTitle(), left + 145, top + 22, 0xFFFFFFFF, false);
+        if (selectedModule != null) {
+            context.drawText(textRenderer, selectedModule.getName() + " settings",
+                    left + 325, top + 55, 0xFF65D6FF, false);
+        }
         super.render(context, mouseX, mouseY, delta);
     }
 
