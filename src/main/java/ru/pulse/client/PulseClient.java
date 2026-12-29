@@ -6,6 +6,7 @@ import net.minecraft.client.MinecraftClient;
 import org.lwjgl.glfw.GLFW;
 import ru.pulse.client.command.AutoCommand;
 import ru.pulse.client.gui.PulseClickGui;
+import ru.pulse.client.gui.PulseHud;
 import ru.pulse.client.module.Category;
 import ru.pulse.client.module.ModuleManager;
 import ru.pulse.client.module.impl.AutoJumpModule;
@@ -13,6 +14,9 @@ import ru.pulse.client.module.impl.AutoSprintModule;
 import ru.pulse.client.module.impl.AutoWalkModule;
 import ru.pulse.client.module.impl.AutoSwimModule;
 import ru.pulse.client.module.impl.AutoRespawnModule;
+import ru.pulse.client.module.impl.CoordinatesHudModule;
+import ru.pulse.client.module.impl.FpsHudModule;
+import ru.pulse.client.module.impl.DirectionHudModule;
 import ru.pulse.client.module.impl.ExampleToggleModule;
 import ru.pulse.client.module.impl.ToggleSneakModule;
 
@@ -27,6 +31,7 @@ public final class PulseClient implements ClientModInitializer {
     public void onInitializeClient() {
         autoCommand.load();
         registerInitialModules();
+        PulseHud.register(moduleManager);
         ClientTickEvents.END_CLIENT_TICK.register(this::onTick);
     }
 
@@ -37,6 +42,9 @@ public final class PulseClient implements ClientModInitializer {
         moduleManager.register(new AutoWalkModule());
         moduleManager.register(new AutoSwimModule());
         moduleManager.register(new AutoRespawnModule());
+        moduleManager.register(new CoordinatesHudModule());
+        moduleManager.register(new FpsHudModule());
+        moduleManager.register(new DirectionHudModule());
         moduleManager.register(new ExampleToggleModule(
                 "Module API example", "Demonstrates the module toggle lifecycle.", Category.MISC));
     }
