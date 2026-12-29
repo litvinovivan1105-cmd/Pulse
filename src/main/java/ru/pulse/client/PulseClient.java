@@ -38,7 +38,7 @@ public final class PulseClient implements ClientModInitializer {
         boolean guiDown = GLFW.glfwGetKey(client.getWindow().getHandle(), GLFW.GLFW_KEY_RIGHT_SHIFT)
                 == GLFW.GLFW_PRESS;
         if (guiDown && !guiKeyWasDown && client.currentScreen == null) {
-            client.setScreen(new PulseClickGui(moduleManager));
+            client.setScreen(new PulseClickGui(moduleManager, autoCommand));
         }
         guiKeyWasDown = guiDown;
     }
