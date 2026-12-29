@@ -1,22 +1,20 @@
 # Pulse
 
-Pulse is a standalone client-side Fabric project for Minecraft Java 1.21.11.
+Standalone client-side Fabric project for Minecraft Java 1.21.11. This is a new implementation, not a source-code copy of the proprietary/original Pulse Visuals client.
 
-## Current foundation
-- Independent Pulse mod entrypoint (not BUSTPVP).
-- AutoCommand: 10 configurable slots.
-- Each slot stores a command, keyboard key code, and enabled state.
-- Commands are saved in `.minecraft/config/pulse-autocommand.json`.
-- A command is sent once on the key-down edge, not continuously while held.
+## Implemented foundation
+- Fabric client entrypoint.
+- Click GUI opens with **Right Shift**.
+- Category navigation: Combat, Visuals, Movement, Player, HUD, World, Misc, Optimization.
+- Module base class, category enum, and module manager.
+- AutoCommand data model: 10 slots, per-slot command/key/enabled flag, JSON persistence, edge-triggered key activation.
+
+## Important status
+The click GUI and module framework are an early scaffold. Only a sample module is registered; the original client's full feature set, actual module implementations, settings widgets, and AutoCommand editing screen are not complete. The project has not yet been compiled or runtime-tested.
 
 ## Build
-Requires JDK 21 and Gradle.
-
+Requires JDK 21 and Gradle:
 ```sh
 gradle build
 ```
-
-The jar is generated in `build/libs/`.
-
-## Roadmap
-The original Pulse Visuals feature set has not been supplied as source code or a verified module list. This repository starts with a clean, independent foundation; visual screens, module categories, settings, keybind UI, configuration management, and build verification remain to be implemented. This is not an exact copy of the original client.
+Jar output: `build/libs/`.
