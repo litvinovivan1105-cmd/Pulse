@@ -1,5 +1,6 @@
 package ru.pulse.client.module;
 
+import net.minecraft.client.MinecraftClient;
 import ru.pulse.client.setting.Setting;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -36,6 +37,11 @@ public abstract class Module {
         if (value) onEnable(); else onDisable();
     }
 
+    public final void tick(MinecraftClient client) {
+        if (enabled) onTick(client);
+    }
+
     protected void onEnable() {}
     protected void onDisable() {}
+    protected void onTick(MinecraftClient client) {}
 }
