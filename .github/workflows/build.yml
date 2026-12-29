@@ -22,9 +22,13 @@ jobs:
           gradle-version: '9.2.0'
       - name: Build mod
         run: gradle build --no-daemon
+      - name: Build desktop launcher
+        run: gradle -p launcher build --no-daemon
       - name: Upload build artifacts
         if: success()
         uses: actions/upload-artifact@v4
         with:
           name: pulse-fabric-build
-          path: build/libs/*.jar
+          path: |
+            build/libs/*.jar
+            launcher/build/libs/*.jar
