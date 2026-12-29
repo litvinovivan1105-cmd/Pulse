@@ -32,6 +32,6 @@ public final class AutoToolModule extends Module {
             }
         }
 
-        client.player.getInventory().selectedSlot = bestSlot;
+        client.player.getInventory().setSelectedSlot(bestSlot);
     }
 }
