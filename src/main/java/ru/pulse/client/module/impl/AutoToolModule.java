@@ -21,7 +21,7 @@ public final class AutoToolModule extends Module {
         BlockHitResult hit = (BlockHitResult) client.crosshairTarget;
         var state = client.world.getBlockState(hit.getBlockPos());
         float bestSpeed = 1.0f;
-        int bestSlot = client.player.getInventory().selectedSlot;
+        int bestSlot = client.player.getInventory().getSelectedSlot();
 
         for (int slot = 0; slot < 9; slot++) {
             ItemStack stack = client.player.getInventory().getStack(slot);
