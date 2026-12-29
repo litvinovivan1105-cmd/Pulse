@@ -19,9 +19,10 @@ public final class PulseClickGui extends Screen {
     private Category selected = Category.VISUALS;
     private Module selectedModule;
 
-    public PulseClickGui(ModuleManager modules) {
+    public PulseClickGui(ModuleManager modules, AutoCommand autoCommand) {
         super(Text.literal("Pulse"));
         this.modules = modules;
+        this.autoCommand = autoCommand;
     }
 
     @Override
@@ -48,7 +49,7 @@ public final class PulseClickGui extends Screen {
             final Module target = module;
             addDrawableChild(ButtonWidget.builder(
                     Text.literal(module.getName() + (module.isEnabled() ? " [ON]" : " [OFF]")),
-                    button -> { module.toggle(); init(); })
+                    button -> { target.toggle(); init(); })
                     .dimensions(left + 145, moduleY, 170, 22).build());
             addDrawableChild(ButtonWidget.builder(
                     Text.literal(selectedModule == module ? "Selected" : "Settings"),
@@ -57,7 +58,11 @@ public final class PulseClickGui extends Screen {
             moduleY += 27;
         }
 
-        addDrawableChild(ButtonWidget.builder(Text.literal("AutoCommand  /  10 slots"),\n                button -> client.setScreen(new AutoCommandScreen(this, autoCommand)))\n                .dimensions(left + 145, top + 296, 350, 22).build());\n\n        if (selectedModule != null && selectedModule.getCategory() == selected) {
+        addDrawableChild(ButtonWidget.builder(Text.literal("AutoCommand / 10 slots"),
+                button -> client.setScreen(new AutoCommandScreen(autoCommand)))
+                .dimensions(left + 145, top + 296, 350, 22).build());
+
+        if (selectedModule != null && selectedModule.getCategory() == selected) {
             int settingY = top + 72;
             for (Setting<?> setting : selectedModule.getSettings()) {
                 if (setting instanceof BooleanSetting bool) {
@@ -72,11 +77,10 @@ public final class PulseClickGui extends Screen {
                             .dimensions(left + 325, settingY, 165, 20).build());
                 } else if (setting instanceof NumberSetting number) {
                     addDrawableChild(ButtonWidget.builder(
-                            Text.literal(setting.getName() + ": " + String.format(java.util.Locale.ROOT, "%.2f", number.getValue()) + "  -"),
+                            Text.literal(setting.getName() + ": " + String.format(java.util.Locale.ROOT, "%.2f", number.getValue()) + " -"),
                             button -> { number.decrease(); init(); })
                             .dimensions(left + 325, settingY, 80, 20).build());
-                    addDrawableChild(ButtonWidget.builder(
-                            Text.literal("+"),
+                    addDrawableChild(ButtonWidget.builder(Text.literal("+"),
                             button -> { number.increase(); init(); })
                             .dimensions(left + 410, settingY, 80, 20).build());
                 }
