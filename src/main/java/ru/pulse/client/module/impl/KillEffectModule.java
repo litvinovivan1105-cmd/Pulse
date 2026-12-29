@@ -49,7 +49,7 @@ public final class KillEffectModule extends Module {
             double vx = (Math.random() - 0.5) * 0.45;
             double vy = Math.random() * 0.45;
             double vz = (Math.random() - 0.5) * 0.45;
-            client.world.addParticle(x, y, z, vx, vz, ParticleTypes.TOTEM_OF_UNDYING);
+            client.particleManager.addParticle(ParticleTypes.TOTEM_OF_UNDYING, x, y, z, vx, vy, vz);
         }
     }
 
