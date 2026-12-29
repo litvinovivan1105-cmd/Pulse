@@ -30,7 +30,7 @@ public final class AutoCommandScreen extends Screen {
         int left = Math.max(8, (width - 520) / 2);
         int top = Math.max(8, (height - 330) / 2);
 
-        addDrawableChild(ButtonWidget.builder(Text.literal("Back"),
+        addDrawableChild(ButtonWidget.builder(Text.literal("Назад"),
                 button -> close()).dimensions(left + 8, top + 8, 70, 20).build());
 
         List<AutoCommand.Slot> slots = autoCommand.getSlots();
@@ -40,7 +40,7 @@ public final class AutoCommandScreen extends Screen {
             int y = top + 38 + i * 25;
 
             TextFieldWidget field = new TextFieldWidget(textRenderer,
-                    left + 8, y, 275, 20, Text.literal("Command " + (i + 1)));
+                    left + 8, y, 275, 20, Text.literal("Команда " + (i + 1)));
             field.setMaxLength(256);
             field.setText(slot.command == null ? "" : slot.command);
             commandFields.add(field);
@@ -48,7 +48,7 @@ public final class AutoCommandScreen extends Screen {
 
             addDrawableChild(ButtonWidget.builder(
                     Text.literal(waitingForKey && waitingSlot == i
-                            ? "Press key..." : keyLabel(slot.keyCode)),
+                            ? "Нажмите клавишу..." : keyLabel(slot.keyCode)),
                     button -> {
                         saveFields();
                         waitingForKey = true;
@@ -57,7 +57,7 @@ public final class AutoCommandScreen extends Screen {
                     }).dimensions(left + 290, y, 115, 20).build());
 
             addDrawableChild(ButtonWidget.builder(
-                    Text.literal(slot.enabled ? "ON" : "OFF"),
+                    Text.literal(slot.enabled ? "ВКЛ" : "ВЫКЛ"),
                     button -> {
                         saveFields();
                         AutoCommand.Slot current = autoCommand.getSlots().get(index);
@@ -66,7 +66,7 @@ public final class AutoCommandScreen extends Screen {
                     }).dimensions(left + 410, y, 55, 20).build());
         }
 
-        addDrawableChild(ButtonWidget.builder(Text.literal("Save"),
+        addDrawableChild(ButtonWidget.builder(Text.literal("Сохранить"),
                 button -> { saveFields(); close(); })
                 .dimensions(left + 410, top + 8, 75, 20).build());
     }
@@ -81,9 +81,9 @@ public final class AutoCommandScreen extends Screen {
     }
 
     private static String keyLabel(int keyCode) {
-        if (keyCode <= 0) return "Unbound";
+        if (keyCode <= 0) return "Не назначена";
         String name = GLFW.glfwGetKeyName(keyCode, 0);
-        return name == null ? "Key " + keyCode : name.toUpperCase(java.util.Locale.ROOT);
+        return name == null ? "Клавиша " + keyCode : name.toUpperCase(java.util.Locale.ROOT);
     }
 
     @Override
@@ -115,7 +115,7 @@ public final class AutoCommandScreen extends Screen {
         int top = Math.max(8, (height - 330) / 2);
         context.fill(left, top, left + 520, top + 330, 0xE8101420);
         context.fill(left, top, left + 520, top + 32, 0xFF202A40);
-        context.drawText(textRenderer, "PULSE  /  AUTO COMMAND", left + 90, top + 14, 0xFF65D6FF, false);
+        context.drawText(textRenderer, "PULSE  /  АВТО-КОМАНДЫ", left + 90, top + 14, 0xFF65D6FF, false);
         super.render(context, mouseX, mouseY, delta);
     }
 
