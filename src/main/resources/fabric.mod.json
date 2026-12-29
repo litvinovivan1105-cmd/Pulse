@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "pulse",
+  "version": "${version}",
+  "name": "Pulse",
+  "description": "A modular client-side utility and visual enhancement client.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["ru.pulse.client.PulseClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
